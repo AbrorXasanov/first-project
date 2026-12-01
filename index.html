@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GTA Store – Collector's Box Sets, Discs, Games and Official Merchandise.">
+    <title>GTA STORE | Official Collection 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">GTA<span>STORE</span></a>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#games">GAMES & DISCS</a>
+            <a href="#products">BOX SETS & MERCH</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="search-btn" onclick="toggleSearch()">SEARCH</button>
+            <button class="cart-btn" onclick="toggleCart()">CART <span id="cart-count">0</span></button>
+        </div>
+    </header>
+
+    <!-- QIDIRUV PANELI -->
+    <div class="search-bar-box" id="search-box">
+        <input type="text" id="search-input" placeholder="Search GTA VI Box Set, Discs, Hoodie, Controller..." oninput="searchProducts()">
+        <button onclick="toggleSearch()">✕</button>
+    </div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">THE ULTIMATE GAMING COLLECTION</p>
+                <h1>WELCOME TO<br><span>GTA STORE</span></h1>
+                <p class="hero-desc">Discover exclusive Collector's Box Sets, physical discs, limited consoles and official Grand Theft Auto merchandise.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="hero-button">EXPLORE BOX SETS →</a>
+                    <a href="#games" class="hero-button secondary">VIEW GAMES</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROCKSTAR USLUBIDAGI GAMES SHOWCASE -->
+        <section class="section games-showcase" id="games">
+            <div class="section-header">
+                <p class="eyebrow">FEATURED TITLES</p>
+                <h2>GAMES & SPECIAL EDITIONS</h2>
+            </div>
+
+            <!-- Katta GTA VI Banner -->
+            <div class="featured-banner">
+                <div class="banner-info">
+                    <span class="badge">PRE-ORDER NOW</span>
+                    <h3>GRAND THEFT AUTO VI</h3>
+                    <p>Welcome to Leonida & Vice City. Available in Standard Disc, Deluxe Steelbook, and $400 Collector's Box Set.</p>
+                    <button class="buy-btn" onclick="addToCart(1)">ADD COLLECTOR'S BOX ($399.99)</button>
+                </div>
+                <div class="banner-visual">
+                    <div class="vi-emblem">VI</div>
+                    <span>VICE CITY • LEONIDA</span>
+                </div>
+            </div>
+
+            <!-- 3 ta mashhur o'yin -->
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-art gta5-art">
+                        <span class="platform-tag">PS5 • XBOX • PC</span>
+                        <h4>GRAND THEFT AUTO V</h4>
+                    </div>
+                    <div class="game-meta">
+                        <p>Premium Edition Physical Disc + Criminal Enterprise Pack</p>
+                        <div class="price-row">
+                            <span class="price">$39.99</span>
+                            <button onclick="addToCart(2)">+ CART</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-art gtao-art">
+                        <span class="platform-tag">SHARK CARDS & PACKS</span>
+                        <h4>GTA ONLINE: MEGALODON</h4>
+                    </div>
+                    <div class="game-meta">
+                        <p>$10,000,000 In-Game Cash Card + Exclusive Heist Gear</p>
+                        <div class="price-row">
+                            <span class="price">$89.99</span>
+                            <button onclick="addToCart(3)">+ CART</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-art rdr2-art">
+                        <span class="platform-tag">ULTIMATE DISC</span>
+                        <h4>RED DEAD REDEMPTION II</h4>
+                    </div>
+                    <div class="game-meta">
+                        <p>2-Disc Ultimate Edition + Printed World Map & Steelbook</p>
+                        <div class="price-row">
+                            <span class="price">$59.99</span>
+                            <button onclick="addToCart(4)">+ CART</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS (BOX SETS, DISCS, MERCH) -->
+        <section class="section" id="products">
+            <div class="section-header">
+                <p class="eyebrow">THE COLLECTION</p>
+                <h2>OFFICIAL BOX SETS & MERCH</h2>
+            </div>
+
+            <!-- Kategoriya tugmalari -->
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">ALL ITEMS (10)</button>
+                <button class="filter-btn" onclick="filterCategory('boxset', this)">BOX SETS</button>
+                <button class="filter-btn" onclick="filterCategory('disc', this)">DISCS & GAMES</button>
+                <button class="filter-btn" onclick="filterCategory('gear', this)">CONTROLLERS & MERCH</button>
+            </div>
+
+            <!-- Tovarlar ro'yxati shu yerga JS orqali chiqadi -->
+            <div class="products-grid" id="products-grid"></div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section about-section" id="about">
+            <h2>MORE THAN A GAME</h2>
+            <p>An official-style store inspired by the world of Grand Theft Auto & Rockstar Games. Worldwide shipping on all Collector's Editions.</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="logo">GTA<span>STORE</span></div>
+        <p>© 2026 GTA Store Collection. Fan-made Gaming Concept.</p>
+    </footer>
+
+    <!-- SAVATCHA (CART MODAL) -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>YOUR CART</h3>
+                <button onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>TOTAL:</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkoutOrder()">COMPLETE ORDER</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
